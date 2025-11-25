@@ -1,6 +1,7 @@
 import 'package:flt_codelab/app/components/profile_drawer.dart';
 import 'package:flt_codelab/app/pages/profile_page.dart';
 import 'package:flt_codelab/app/pages/schedule_page.dart';
+import 'package:flt_codelab/app/presentation/components/app_button.dart';
 import 'package:flt_codelab/app/presentation/core/constants.dart';
 import 'package:flutter/material.dart';
 
@@ -125,12 +126,21 @@ class HomeContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SafeArea(
-      child: Center(
-        child: Text(
-          'Đây là trang chính của ứng dụng!',
-          style: TextStyle(fontSize: 18),
-        ),
+    return SafeArea(
+      child: IndexedStack(
+        index: 0,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(24),
+            alignment: Alignment.center,
+            child: AppButton(
+              label: 'Go to Login',
+              onPressed: () {
+                Navigator.pushNamed(context, '/login');
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,9 +1,11 @@
 import 'package:flt_codelab/app/config/theme_mode_notifier.dart';
-import 'package:flt_codelab/app/presentation/core/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'app/pages/home_page.dart';
 import 'app/config/theme.dart';
+import 'package:flt_codelab/app/presentation/core/constants.dart';
+import 'app/pages/login_page.dart'; // 1. Import trang Login
+import 'app/pages/sign_up_page.dart';
 
 void main() {
   runApp(
@@ -35,14 +37,19 @@ class _AppsState extends State<Apps> {
 
       theme: lightTheme,
       darkTheme: darkTheme,
-
       themeMode: themeMode,
 
-      home: HomePage(
-        onThemeChanged: (newMode) {
-          context.read<ThemeModeNotifier>().setThemeMode(newMode);
-        },
-      ),
+      // 2. Thêm các routes
+      initialRoute: '/home', // Route bắt đầu
+      routes: {
+        '/login': (context) => LoginPage(),
+        '/signup': (context) => const SignUpPage(),
+        '/home': (context) => HomePage(
+          onThemeChanged: (newMode) {
+            context.read<ThemeModeNotifier>().setThemeMode(newMode);
+          },
+        ),
+      },
     );
   }
 }

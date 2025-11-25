@@ -53,4 +53,12 @@ class ThemeModeNotifier extends ChangeNotifier {
 
     await prefs.setString(_themeModeStorageKey, modeString);
   }
+
+  Future<void> toggleTheme() async {
+    if (_mode == ThemeMode.dark) {
+      await setThemeMode(ThemeMode.light);
+    } else {
+      await setThemeMode(ThemeMode.dark);
+    }
+  }
 }
